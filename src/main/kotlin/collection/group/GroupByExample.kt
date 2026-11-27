@@ -23,8 +23,8 @@ fun main() {
     val grouped = students.groupBy(
 
         keySelector = { it.department },
-
         valueTransform = { it.name }
+
 
     )
     println(grouped)
