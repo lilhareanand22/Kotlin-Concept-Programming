@@ -40,6 +40,67 @@ fun main() {
           valueList.maxByOrNull{it.topSpeed}
       }
     println("6. Fastest vehicle by brand: $result5")
+  // Calculate the average top speed of vehicles belonging to each brand.
+    val result6 = vehicles
+        .groupBy{it.name}
+        .mapValues { (_, valueList) ->
+            valueList.map { it.topSpeed }.average()
+        }
+    println("7. Average speed by brand: $result6")
+
+  // Separate vehicles into two lists based on whether their speed is greater than 180.
+  val(fastVehicles, slowVehicles) = vehicles.partition {
+      it.topSpeed>180
+  }
+    println("8. Fast vehicles: ${fastVehicles.map { it.name }}")
+    println("8. Slow vehicles: ${slowVehicles.map { it.name }}")
+
+  //Create a Map where vehicle ID is the key and the complete Vehicle object is the value.
+
+  val result7 = vehicles.associateBy{
+      it.id
+  }
+
+    println("9. Vehicles by ID: $result7")
+
+  //Create a Map containing vehicle ID and name only.
+  val result8 = vehicles.associate{
+      it.id to it.name
+  }
+    println("10. ID to name: $result8")
+
+  //Extract names of vehicles that have speed above 200, ignoring null results.
+  val result9 = vehicles.mapNotNull{
+      if(it.topSpeed>200)it.name else null
+  }.distinct()
+    println("11. High-speed vehicle names: $result9")
+
+  //Find the vehicle having the second-highest top speed.
+  val result10 = vehicles
+      .sortedByDescending{it.topSpeed}
+      .drop(1)
+      .firstOrNull()
+    println("11. High-speed vehicle names: $result10")
+
+ //Count vehicles whose age is less than 5 and speed is greater than 180
+  val result11 = vehicles
+      .filter {
+          it.age < 5 && it.topSpeed > 180
+      }
+      .count()
+    println("13. Matching vehicle count: $result11")
+  //Keep one vehicle per brand, then sort the selected vehicles by speed descending.
+  val result12 = vehicles
+      .distinctBy{it.name}
+      .sortedByDescending{it.topSpeed}
+      .map{it.name}
+
+    println("14. Unique brands by speed: $result12")
+  //Calculate the combined top speed of all vehicles whose speed exceeds 180
+  val result13 = vehicles
+      .filter{it.topSpeed>180}
+      .sumOf { it.topSpeed}
+    println("15. Total speed of fast vehicles: $result13")
 
 }
 
