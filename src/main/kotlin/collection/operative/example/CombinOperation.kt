@@ -102,6 +102,47 @@ fun main() {
       .sumOf { it.topSpeed}
     println("15. Total speed of fast vehicles: $result13")
 
+ //Calculate the average speed of vehicles with age less than 3.
+  val result14 = vehicles
+      .filter{it.age<3}
+      .map{it.topSpeed}
+      .average()
+    println("16. Average speed of new vehicles: $result14")
+//Combine vehicle names with their respective maintenance costs.
+    val names = vehicles.take(3).map { it.name }
+    val maintenanceCosts = listOf(15000, 20000, 18000)
+
+    val result15 = names.zip(maintenanceCosts)
+
+    println("17. Vehicle maintenance costs: $result15")
+
+ //Find which vehicle brands exist in both collections
+    val availableBrands = vehicles
+        .map { it.name }
+        .toSet()
+
+    val preferredBrands = setOf("BMW", "Audi", "Mercedes")
+    val result16 = availableBrands.intersect(preferredBrands)
+
+    println("18. Common brands: $result16")
+
+    //Calculate the average speed for every consecutive group of three vehicles
+    val result17 = vehicles
+        .map{it.topSpeed}
+        .windowed(3)
+        .map{group ->group.average()}
+    println("19. Average speed windows: $result17")
+
+    //Find the first three unique brand names among vehicles whose speed is greater than 180.
+    val result18 = vehicles
+        .asSequence()
+        .filter { it.topSpeed > 180 }
+        .map { it.name }
+        .distinct()
+        .take(3)
+        .toList()
+
+    println("20. First three unique fast brands: $result18")
 }
 
 
