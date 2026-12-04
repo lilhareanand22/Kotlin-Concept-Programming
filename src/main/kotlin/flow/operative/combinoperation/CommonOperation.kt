@@ -1,23 +1,36 @@
 package flow.operative.combinoperation
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.fold
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.reduce
 import kotlinx.coroutines.flow.retry
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.flow.zip
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
@@ -36,6 +49,46 @@ fun main() = runBlocking {
      example13()
      example14()
      example15()
+     example16()
+     example17()
+     example18()
+     example19()
+
+    val vehicleFlow = MutableStateFlow(getVehicles())
+    val searchFlow = MutableStateFlow("BMW")
+
+    val result = vehicleSearch(
+        vehicleFlow,
+        searchFlow,
+        this
+    )
+
+    println("20. Search result: ${result.value}")
+
+
+    // Observe changes
+    val job = launch {
+        result.collect { vehicles ->
+            println("Search result: ${vehicles.map { it.name }}")
+        }
+    }
+
+    delay(100)
+
+    // Update search query
+    searchFlow.value = "Audi"
+
+    delay(100)
+
+    // Update vehicle data
+    vehicleFlow.value = getVehicles().filter {
+        it.age < 3
+    }
+
+    delay(100)
+
+    job.cancel()
+
 }
 
 //Get names of vehicles whose top speed is greater than 180.
@@ -263,5 +316,88 @@ suspend fun example15() {
         .collect {
             println(it)
         }
+}
+
+@OptIn(FlowPreview::class)
+suspend fun example16() {
+    flow {
+        emit("B")
+        delay(100)
+        emit("BM")
+        delay(100)
+        emit("BMW")
+        delay(500)
+    }
+        .debounce(300)
+        .collect {
+            println("16: Debounce search input: $it")
+        }
+}
+
+
+//Process only the latest value using collectLatest
+suspend fun example17() {
+    println("17: Process only the latest value using collectLatest")
+    flow {
+        emit("BMW")
+        delay(100)
+        emit("Audi")
+        delay(100)
+        emit("Tesla")
+    }
+        .collectLatest { vehicle ->
+            println("Started: $vehicle")
+            delay(300)
+            println("Completed: $vehicle")
+        }
+}
+
+//Change execution context using flowOn
+suspend fun example18() {
+    println("18:Change execution context using flowOn")
+    getVehicles()
+        .asFlow()
+        .map {
+            println("Processing: ${Thread.currentThread().name}")
+            it.name
+        }
+        .flowOn(Dispatchers.Default)
+        .collect {
+            println("Received: $it")
+        }
+}
+
+//Print a message when vehicle data processing completes.
+suspend fun example19() {
+    println("19: Handle completion using onCompletion")
+    getVehicles()
+        .asFlow()
+        .onStart {
+            println("Vehicle processing started")
+        }
+        .onCompletion {
+            println("Vehicle processing completed")
+        }
+        .collect {
+            println(it.name)
+        }
+}
+
+//Combine vehicle data and a search query, filter results, and expose the latest state to the UI.
+fun vehicleSearch(
+    vehiclesFlow: StateFlow<List<Vehicle>>,
+    searchFlow: StateFlow<String>,
+    scope: CoroutineScope
+): StateFlow<List<Vehicle>> {
+    println("20:Build a real-time vehicle UI state")
+    return combine(vehiclesFlow, searchFlow) { vehicles, query ->
+        vehicles.filter {
+            it.name.contains(query, ignoreCase = true)
+        }
+    }.stateIn(
+        scope = scope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList()
+    )
 }
 
