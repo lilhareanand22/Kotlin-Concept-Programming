@@ -3,7 +3,7 @@ package coroutine.coroutine.context
 import kotlinx.coroutines.*
 
 fun main() = runBlocking {
-    // In Android, this switches execution to the main UI thread.
+    // In Android, this switches execution to the classes.example.classes.example.main UI thread.
     // (In a pure console JVM app, this throws an IllegalStateException because no Main dispatcher is present).
     try {
         withContext(Dispatchers.Main) {

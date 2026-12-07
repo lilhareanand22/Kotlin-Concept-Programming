@@ -20,7 +20,7 @@ fun main():Unit = runBlocking {
             println("child : 2")
             // Child 2 stops the clock
             delay(500.milliseconds)
-            // stop the ticking in the sibling and stop the main thread
+            // stop the ticking in the sibling and stop the classes.example.classes.example.main thread
             throw StopTheClockException("Child 2 Stop!")
         }
         println("Ticks ${ticks.await()}")

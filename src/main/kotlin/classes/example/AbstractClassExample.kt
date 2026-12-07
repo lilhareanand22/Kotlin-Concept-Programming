@@ -1,3 +1,5 @@
+package classes.example
+
 abstract class Animal1 {
 
     abstract fun sound()

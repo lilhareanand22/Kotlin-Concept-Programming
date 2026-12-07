@@ -1,14 +1,16 @@
+package classes.example
+
 open class Animal {
 
     open fun sound() {
-        println("Animal")
+        println("classes.example.Animal")
     }
 }
 
 class Dog : Animal() {
 
     override fun sound() {
-        println("Dog")
+        println("classes.example.Dog")
     }
 }
 

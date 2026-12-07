@@ -14,7 +14,7 @@ fun main() = runBlocking {
 
     println("Doing other work while launch is running...")
 
-    // Wait for the launched coroutine to finish before main exits
+    // Wait for the launched coroutine to finish before classes.example.classes.example.main exits
     job.join()
 
     println("Main end.")

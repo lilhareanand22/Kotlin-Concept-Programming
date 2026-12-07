@@ -1,7 +1,7 @@
 # Kotlin Flow operators cheat sheet
 
 This folder contains small Kotlin Flow operator examples. The examples use
-`runBlocking` only to make a standalone `main` function easy to run. In an
+`runBlocking` only to make a standalone `classes.example.classes.example.main` function easy to run. In an
 Android app, collect flows from a lifecycle-aware coroutine scope instead.
 
 ## Operator pipeline

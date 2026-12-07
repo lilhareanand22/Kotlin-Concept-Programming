@@ -13,7 +13,7 @@ fun main() = runBlocking {
         "Data fetched from Network" // Return value
     }
 
-    println("Back on main thread. Result: '$resultFromIO'")
+    println("Back on classes.example.classes.example.main thread. Result: '$resultFromIO'")
     println("Thread: ${Thread.currentThread().name}\n")
 
 
@@ -32,6 +32,6 @@ fun main() = runBlocking {
     // Because launch is asynchronous, we must explicitly wait for it to finish if we need the result
     myJob.join()
 
-    println("Back on main thread. Result: '$resultFromLaunch'")
+    println("Back on classes.example.classes.example.main thread. Result: '$resultFromLaunch'")
     println("Thread: ${Thread.currentThread().name}")
 }

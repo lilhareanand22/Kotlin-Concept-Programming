@@ -3,7 +3,7 @@ package coroutine.builders.scopes
 import kotlinx.coroutines.*
 import kotlin.system.measureTimeMillis
 
-fun main() = runBlocking { // 1. runBlocking bridges the main thread into the coroutine world
+fun main() = runBlocking { // 1. runBlocking bridges the classes.example.classes.example.main thread into the coroutine world
     println("--- 1. runBlocking Example ---")
     println("Main program starts on thread: ${Thread.currentThread().name}")
 

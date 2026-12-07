@@ -244,7 +244,7 @@ class OrderProcessingFacade(
 ---
 
 ## How to Run the Examples
-Each pattern file contains a standalone, runnable `fun main()`:
+Each pattern file contains a standalone, runnable `fun classes.example.classes.example.main()`:
 1. Open the file in your IDE (IntelliJ IDEA / Android Studio).
-2. Click the green **Run** arrow next to `fun main()`.
+2. Click the green **Run** arrow next to `fun classes.example.classes.example.main()`.
 3. Observe the outputs verifying adapter translation, decorator stacking, and facade workflow orchestration.
