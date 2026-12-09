@@ -6,7 +6,7 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.supervisorScope
-
+//supervisorScope is a suspending function that creates a temporary coroutine scope with supervisor behavior.
 
 fun main() = runBlocking {
     val exceptionHandler = CoroutineExceptionHandler { _, exception ->
