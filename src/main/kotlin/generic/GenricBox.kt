@@ -1,6 +1,9 @@
 package generic
 
 class Box<T>(private val value: T) {
+    fun add(value: T) {
+
+    }
     fun getValue(): T {
         return value
     }
