@@ -22,7 +22,7 @@ fun main() {
 
     println("🏆 Top Earner Per Department:")
     result.forEach { (dept, emp) ->
-        println("  $dept → ${emp?.name} (₹${emp?.salary})")
+        println("  $dept → ${emp.name} (₹${emp.salary})")
     }
 }
 
