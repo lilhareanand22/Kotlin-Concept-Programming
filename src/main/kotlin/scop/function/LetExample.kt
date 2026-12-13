@@ -24,7 +24,7 @@ fun main() {
     }
     println("numbers1 value $numbers1")
 
-    val str: String? = "Hello"
+    val str: String = "Hello"
 //processNonNullString(str)       // compilation error: str can be null
     val length = str?.let {
         println("let() called on $it")
