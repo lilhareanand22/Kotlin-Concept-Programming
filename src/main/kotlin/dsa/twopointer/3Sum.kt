@@ -5,7 +5,7 @@ fun main() {
 
     val nums = intArrayOf(-1, 0, 1, 2, -1, -4)
 
-    val result = threeSum(nums)
+    val result = threeSumBruteForce(nums)
 
     println(result)
 }
@@ -20,9 +20,9 @@ fun threeSumBruteForce(nums:IntArray): List<List<Int>>{
                         nums[i],
                         nums[j],
                         nums[k]
-                    )
-                    if(triple.sorted() !in result) {
-                        result.add(triple.sorted())
+                    ).sorted()
+                    if(triple !in result) {
+                        result.add(triple)
                     }
                 }
             }
