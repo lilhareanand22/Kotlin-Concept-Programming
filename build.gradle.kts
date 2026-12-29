@@ -7,7 +7,6 @@ repositories {
 }
 
 dependencies {
-    implementation("androidx.media3:media3-common-ktx:1.11.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
 }
 
