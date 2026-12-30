@@ -10,10 +10,36 @@ fun main() {
         Vehicle("6", "Toyota", 3, 170),
         Vehicle("7", "Audi", 5, 210)
     )
+    //
+    println(vehicles.map { it.name })
+
+    println("----------------------------")
+    println(vehicles.mapIndexed { index, vehicle -> "${index + 1}. ${vehicle.name}" })
+    println("----------------------------")
     getVehiclesByName(vehicles)
+    println("----------------------------")
     getVehivlesWithIdAndName(vehicles)
+    println("----------------------------")
     getVehiclesById(vehicles)
+    println("----------------------------")
     getTransformAndRemovedNull(vehicles)
+    println("----------------------------")
+
+    val staff = listOf(
+        Employee("Asha", "Pune", listOf("Kotlin", "SQL")),
+        Employee("Ravi", "Delhi", listOf("Kotlin", "AWS")),
+        Employee("Meera", "Pune", listOf("Figma"))
+    )
+    println(staff.map { it.skills })
+// [[Kotlin, SQL], [Kotlin, AWS], [Figma]]
+    println("----------------------------")
+    println(staff.flatMap { it.skills })
+// [Kotlin, SQL, Kotlin, AWS, Figma]
+
+    val prices = mapOf("tea" to 10, "coffee" to 25)
+    println("----------------------------")
+    println(prices.mapKeys { (_,prices) -> prices*2 })
+    println(prices.mapKeys { (name, _) -> name.uppercase() })
 }
 
 fun getTransformAndRemovedNull(vehicles: List<Vehicle>) {
@@ -28,14 +54,14 @@ fun getVehiclesById(vehicles: List<Vehicle>) {
     val result = vehicles.associateBy{
         it.id
     }
-    println(result)
+    println("associated By: $result")
 }
 
 fun getVehivlesWithIdAndName(vehicles: List<Vehicle>) {
     val result = vehicles.associate{
         it.id to it.name
     }
-    println(result)
+    println("associate: $result")
     result.forEach { (id, name) ->
         println("ID: $id, Name: $name")
     }
@@ -49,3 +75,6 @@ fun getVehiclesByName(vehicles: List<Vehicle>) {
       name -> println(name)
   }
 }
+
+data class Employee(val name: String, val city: String, val skills: List<String>)
+
